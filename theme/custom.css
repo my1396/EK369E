@@ -1,0 +1,467 @@
+/* Custom overrides */
+/* Ensure paragraph stays above columns and columns align side-by-side */
+.remark-slide-content .pull-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 2%;
+    align-items: flex-start;
+}
+.remark-slide-content .pull-left,
+.remark-slide-content .pull-left {
+    width: 48%;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+.remark-slide-content .pull-right {
+    width: 48%;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+/* Center vertically */
+/* Works as a slide class (`class: center-v`), where the parent
+   .remark-slide-content has a definite height. */
+.center-v {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+/* .center-v used as a *div* inside a slide, e.g.
+       ## Heading
+       .center-v[ ... ]
+   Centres on the WHOLE slide, not on the space left below the heading. In
+   normal flow the div starts under the heading, so `height: 100%` makes its
+   midpoint land a heading's-height too low. Taking it out of flow and pinning
+   it to all four edges gives it the full slide height, so its midpoint is the
+   slide's midpoint and the heading sits above it.
+   `padding: inherit` picks up the slide's own 4em side padding, so the text
+   still lines up with every other slide. Scoped with :has() so the slide-class
+   form (`class: center-v`) is untouched. */
+.remark-slide-content:has(> .center-v) {
+    position: relative;
+}
+
+.remark-slide-content > .center-v {
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    box-sizing: border-box;
+    height: auto;
+}
+
+/* Equal-height columns, so .center-v also works *inside* a column.
+   .pull-left/.pull-right are floats sized by their content, so a nested
+   .center-v has no parent height for its `height: 100%` to resolve against.
+   Wrapping both columns in .pull-layout-v makes them flex items that
+   stretch to the row height. Use example:
+     .pull-layout-v[
+     .pull-left[ ...tall content... ]
+     .pull-right[ .center-v[ ...centered against the left column... ] ]
+     ]
+*/
+.remark-slide-content .pull-layout-v {
+    display: flex;
+    flex-direction: row;
+    gap: 2%;
+    align-items: stretch;
+}
+
+.remark-slide-content .pull-layout-v > .pull-left,
+.remark-slide-content .pull-layout-v > .pull-right {
+    float: none;
+    width: 49%;
+}
+
+/* Uneven columns. Add a split class alongside .pull-layout-v:
+     .pull-layout-v.split-60-40[
+     .pull-left[ ...wider column... ]
+     .pull-right[ ...narrower column... ]
+     ]
+   Widths sum to 98%, since the flex row keeps a 2% gap between the columns. */
+.remark-slide-content .pull-layout-v.split-60-40 > .pull-left  { width: 59%; }
+.remark-slide-content .pull-layout-v.split-60-40 > .pull-right { width: 39%; }
+
+.remark-slide-content .pull-layout-v.split-40-60 > .pull-left  { width: 39%; }
+.remark-slide-content .pull-layout-v.split-40-60 > .pull-right { width: 59%; }
+
+/* Smaller text
+   Scale the block once and let its contents inherit, so paragraphs, bullet
+   lists and math all shrink by the same factor. Listing `p` here as well
+   would scale paragraphs twice (80% of 80% = 64%), leaving them smaller than
+   the list items and the math inside them, which only inherit the 80%. */
+.small-text,
+.small-text code,
+.small-text pre {
+    font-size: 80%;
+    /* Adjust percentage as needed */
+}
+
+.small-text table,
+.small-text th,
+.small-text td {
+    font-size: 90%;
+}
+
+/* Reduce padding inside table cells */
+.small-text th,
+.small-text td {
+    padding: 0.2em 0.4em;
+}
+
+.remark-slide-content .small-text h2, 
+.remark-slide-content .small-text h3 {
+    font-size: 1.5em; /* Adjust as needed */
+}
+
+.red,
+.red h1,
+.red h2,
+.red h3,
+.red h4,
+.red h5,
+.red h6 {
+    color: var(--text-bold-color) !important;
+}
+
+/* knitr's include_graphics() emits <img style="display: block; margin: auto">
+   inside a paragraph of its own. The newlines around it still form a line box,
+   so the figure sits roughly one line of leading lower than it looks like it
+   should, and carries the same dead space underneath. Zeroing the line height
+   removes it; the small block margins keep the figure off the neighbouring
+   text. */
+.remark-slide-content p:has(> img[style*="display: block"]) {
+    line-height: 0;
+}
+
+/* Flex containers do not collapse their children's margins, so the first
+   paragraph inside a .pull-left/.pull-right column stacks its top margin on
+   top of whatever sits above the row. Drop it: the column already starts
+   where the row starts. */
+.remark-slide-content .pull-layout > .pull-left > p:first-child,
+.remark-slide-content .pull-layout > .pull-right > p:first-child,
+.remark-slide-content .pull-layout-v > .pull-left > p:first-child,
+.remark-slide-content .pull-layout-v > .pull-right > p:first-child {
+    /* !important, because `.remark-slide-content p` below sets 0.5rem that way */
+    margin-block-start: 0 !important;
+}
+
+/* Long inline code -- `PerformanceAnalytics::charts.PerformanceSummary` and
+   friends -- is a single unbreakable word as far as CSS is concerned, so it
+   gets pushed whole onto the next line and leaves a ragged gap behind it.
+   break-word lets the browser split such a token, but only when it will not
+   otherwise fit, so short code spans are untouched. */
+.remark-slide-content .remark-inline-code {
+    overflow-wrap: break-word;
+}
+
+/* Split utilities: tighten top and bottom independently */
+.remark-slide-content .tight-top {
+    margin-top: -0.5em !important;
+}
+
+.remark-slide-content .tight-bottom {
+    margin-bottom: -0.5em !important;
+}
+
+.remark-slide-content .tight-top,
+.remark-slide-content .tight-bottom {
+    line-height: 1.2;
+}
+/* .tight-bottom hangs a -0.5em margin on the wrapper, but a heading's own
+   bottom margin (37px for an h2) *collapses* with it rather than adding to
+   it: a collapsed margin is the largest positive plus the most negative, so
+   piling on a second -0.5em anywhere below changes nothing at all. To
+   genuinely close the gap under a slide title, shrink the heading's own
+   margin. Opt in per slide:  .tight-bottom.tight-heading[ ## Title ] */
+.remark-slide-content .tight-heading h1,
+.remark-slide-content .tight-heading h2,
+.remark-slide-content .tight-heading h3 {
+    margin-bottom: 1rem !important;
+}
+
+/* set <h3> margins inside tight-top or tight-bottom */
+.remark-slide-content .tight-top h3,
+.remark-slide-content .tight-bottom h3 {
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+/* set <ul> margins inside tight-top or tight-bottom */
+.remark-slide-content .tight-top ul, 
+.remark-slide-content .tight-bottom ul {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+}
+ul {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Third-level bullets a touch smaller, so the hierarchy reads at a glance.
+   `em` is relative to the level-2 list, so the step is proportional whatever
+   the slide's base size. Note remark needs 6 spaces of indent to nest a third
+   level (4 beyond the parent's marker), not the 4 that pandoc would accept. */
+.remark-slide-content ul ul ul,
+.remark-slide-content ol ol ol {
+    font-size: 0.9em;
+}
+
+/* Paragraphs */
+.remark-slide-content p {
+    margin-block-start: 0.5rem !important;
+    margin-block-end: 0.5rem !important;
+}
+
+/* Table typesetting */
+/* Wider column spacing for model fit comparison table */
+.fit-comp-table td,
+.fit-comp-table th {
+    padding: 4px 18px !important; /* increase horizontal padding */
+}
+
+.fit-comp-table th:first-child,
+.fit-comp-table td:first-child {
+    padding-left: 4px !important; /* tight left spacing for 1st column */
+}
+
+/* Compact table styling */
+.compact-table table {
+    line-height: 1.2;
+    font-size: 0.9em;
+}
+
+.compact-table th,
+.compact-table td {
+    padding: 2px 8px !important;
+}
+
+/* Tighter displaymath top margins */
+.remark-slide-content p>span.mjx-chtml.MJXc-display {
+    display: block;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.25rem !important;
+}
+.MJXc-display {
+    margin: 0.5em 0 !important;
+}
+/* Pull display math up against the line that introduces it */
+.remark-slide-content .tight-math .MJXc-display,
+.remark-slide-content .tight-math p>span.mjx-chtml.MJXc-display {
+    margin-top: 0.1em !important;
+    margin-bottom: 0.1em !important;
+}
+/* Set font size for math, default to 121% */
+.mjx-chtml {
+    font-size: 110% !important;
+}
+
+/* Lettered lists a b... */
+.remark-slide-content .lower-alpha ol {
+    list-style-type: lower-alpha;
+}
+/* Use example
+  .lower-alpha[ 
+  1. Item 1 
+  2. Item 2
+  ]
+  will be rendered as
+  a. Item 1
+  b. Item 2
+*/
+
+/* Level 1 numbered list with letters in parentheses */
+/* Use example
+   <ol type="a">
+   <li>First</li>
+   <li>Second</li>
+   <li>Third</li>
+   </ol>
+   will be rendered as
+   (a) First
+   (b) Second
+   (c) Third
+*/
+/* Open the list with the same gap a paragraph would leave, rather than the
+   browser's default 1em, so an (a)(b)(c) list sits on the text rhythm.
+   Keep this in step with the `.remark-slide-content p` margins above. */
+.remark-slide-content ol[type="a"] {
+    margin-block-start: 0.5rem;
+    margin-block-end: 0.5rem;
+}
+
+.remark-slide-content ol[type="a"]>li {
+    list-style-type: none;
+    position: relative;
+}
+
+.remark-slide-content ol[type="a"]>li::before {
+    content: "(" counter(list-item, lower-alpha) ") ";
+    position: absolute;
+    left: -1.5em;
+}
+
+/* Nested ordered lists: show letters with parenthesis (a) (b) (c) */
+/* Use example */
+/* 1. Main point
+      1. Subpoint 1
+      2. Subpoint 2
+   will be rendered as
+   1. Main point
+      (a) Subpoint 1
+      (b) Subpoint 2
+*/
+.remark-slide-content ol ol {
+    list-style: none; /* remove default marker */
+    counter-reset: nested-alpha;
+
+}
+.remark-slide-content ol ol > li {
+    counter-increment: nested-alpha;
+    position: relative;
+    margin: 0.15em 0;
+}
+.remark-slide-content ol ol > li::before {
+    content: '(' counter(nested-alpha, lower-alpha) ') ';
+    position: relative;
+    left: -1.6em; /* aligns marker */
+    text-align: right;
+    margin-right: -1em; /* space for marker */
+}
+
+/* Numbered Example blocks -------------------------------------------------- */
+/* This will add "Example #:" before the L2 or L3 heading */
+/* Reset example counter at start (applies globally once) */
+body.remark-container {
+    counter-reset: example-counter;
+}
+/* Any element with class example-block will increment and display number */
+.remark-slide-content .example-block {
+    counter-increment: example-counter;
+    position: relative;
+    padding-top: 0.25em;
+}
+.remark-slide-content .example-block > h2,
+.remark-slide-content .example-block > h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35em;
+}
+.remark-slide-content .example-block > h2::before,
+.remark-slide-content .example-block > h3::before {
+    content: "Example " counter(example-counter) ":";
+    font-weight: 600;
+    color: var(--text-bold-color, #333);
+}
+/* If author already typed 'Example' keep from duplicating (optional heuristic) */
+
+/* ---------------------------------------------------------------------------
+   Body font: keep Chrome (and therefore the PDF) in step with Safari.
+
+   xaringan-themer asks for 'Noto Sans', but its Google Fonts @import is
+   commented out, so the family has to resolve from locally installed files.
+   Chrome resolves it; Safari does not -- measured with canvas, 'Noto Sans' in
+   Safari comes out byte-identical to a deliberately nonexistent family, i.e.
+   it silently falls back to the system font. Noto Sans is ~11% wider than the
+   system font, so body lines that fit on one line in Safari wrapped to two in
+   Chrome, and pagedown::chrome_print is Chrome -- hence the PDF disagreed with
+   the Safari preview.
+
+   Naming the system font explicitly makes every engine agree. Re-enabling the
+   Noto Sans webfont on line 21 of xaringan-themer.css would also make them
+   agree, but on Chrome's wider rendering rather than Safari's.
+   --------------------------------------------------------------------------- */
+:root {
+    --text-font-family: -apple-system;
+    --text-font-family-fallback: BlinkMacSystemFont, system-ui, 'Helvetica Neue', Helvetica, Arial;
+    --text-font-base: sans-serif;
+}
+
+/* pdf output font weight */
+@media print {
+    body {
+        /* force Noto Sans for pdf output */
+        font-family: -apple-system, BlinkMacSystemFont, system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+        font-weight: 400 !important;
+    }
+    strong, b {
+        font-weight: 700 !important;
+    }
+
+    /* Heavier-looking body text in the PDF. 
+       -webkit-text-stroke thickens the glyph outlines while
+       leaving advance widths untouched, so the PDF stays line-for-line
+       identical to the HTML. Verified layout-neutral at 0.2/0.3/0.4px. */
+    .remark-slide-content {
+        -webkit-text-stroke: 0.2px currentColor;
+    }
+    /* Headings are already 600, and math has its own weighting -- leave both. */
+    .remark-slide-content h1,
+    .remark-slide-content h2,
+    .remark-slide-content h3,
+    .remark-slide-content .mjx-chtml {
+        -webkit-text-stroke: 0 !important;
+    }
+    /* MathJax font for print */
+    .mjx-chtml {
+        font-family: 'Georgia Pro', 'Libertinus Serif', serif !important;
+        font-weight: 600 !important;
+    }
+
+    /* No blank page at the end of the PDF.
+       remark sets `page-break-after: always` on every .remark-slide-container,
+       the last one included, so Chrome closes the print-out with a forced
+       break onto an empty page. `:has()` picks out the final container no
+       matter what follows it -- `:last-child` does not match, because
+       xaringanExtra's search box is appended after it inside
+       .remark-slides-area. */
+    .remark-slide-container:not(:has(~ .remark-slide-container)) {
+        page-break-after: avoid;
+    }
+
+    /* That search box is screen furniture; keep it out of the PDF. */
+    .remark-slides-area > .search {
+        display: none;
+    }
+}
+
+/* Predefined colors */
+.env-red {
+    color: rgb(185, 64, 71);
+}
+
+/* Highlighter-pen emphasis: .highlight[**key term**]
+   A lavender fill behind the full height of the text, in the theme's
+   table-stripe tint (#D9D9E7) so it sits with the purple palette and leaves the
+   bold red on top fully readable. box-decoration-break keeps the fill on every
+   line when a phrase wraps. print-color-adjust stops Chrome dropping the
+   background in the PDF. */
+.highlight {
+    background-color: #D9D9E7;
+    padding: 0 0.15em;
+    border-radius: 0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+/* On inverse (purple) slides the lavender would swallow the white text */
+.inverse .highlight {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Custom color span */
+.env-green {
+    color: #008B45 !important;
+    /* Default green color */
+    /* Light mode */
+}
+
+.env-orange {
+    color: #D2691E !important;
+}
+
+.env-red {
+    color: #C62828 !important;
+}

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Introduction to the Financial Market</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Instructor: Menghan Yuan" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <script src="libs/jquery/jquery-3.6.0.min.js"></script>
+    <script src="libs/mark.js/mark.min.js"></script>
+    <link href="libs/xaringanExtra-search/search.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra-search/search.js"></script>
+    <script>window.addEventListener('load', function() { window.xeSearch = new RemarkSearch({"position":"bottom-left","caseSensitive":false,"showIcon":true,"autoSearch":true}) })</script>
+    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
+    <script src="libs/tile-view/tile-view.js"></script>
+    <!-- MathJax V2 Configuration -->
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      TeX: {
+        extensions: ["color.js"], // load the color extension, support color names, RGB, and grey-scale color spaces
+        equationNumbers: { autoNumber: "AMS" }, // use ams rules to number equations
+        Macros: {
+          water: "{H_2O}",
+          bold: ["{\\boldsymbol #1}", 1],  // use \bold as a shorthand
+          indep: "{\\perp \\!\\!\\! \\perp}",
+          vect: ["\\mathbf{#1}", 1],
+          mat: ["\\mathbf{#1}", 1],
+
+          bA: "\\boldsymbol{A}",
+          bB: "\\boldsymbol{B}",
+          bC: "\\boldsymbol{C}",
+          bD: "\\boldsymbol{D}",
+          bE: "\\boldsymbol{E}",
+          bF: "\\boldsymbol{F}",
+          bG: "\\boldsymbol{G}",
+          bH: "\\boldsymbol{H}",
+          bI: "\\boldsymbol{I}",
+          bJ: "\\boldsymbol{J}",
+          bK: "\\boldsymbol{K}",
+          bL: "\\boldsymbol{L}",
+          bM: "\\boldsymbol{M}",
+          bN: "\\boldsymbol{N}",
+          bP: "\\boldsymbol{P}",
+          bQ: "\\boldsymbol{Q}",
+          bR: "\\boldsymbol{R}",
+          bS: "\\boldsymbol{S}",
+          bT: "\\boldsymbol{T}",
+          bU: "\\boldsymbol{U}",
+          bV: "\\boldsymbol{V}",
+          bW: "\\boldsymbol{W}",
+          bX: "\\boldsymbol{X}",
+          bY: "\\boldsymbol{Y}",
+          bZ: "\\boldsymbol{Z}",
+          ba: "\\boldsymbol{a}",
+          bb: "\\boldsymbol{b}",
+          bc: "\\boldsymbol{c}",
+          bd: "\\boldsymbol{d}",
+          be: "\\boldsymbol{e}",
+          bg: "\\boldsymbol{g}",
+          bh: "\\boldsymbol{h}",
+          bi: "\\boldsymbol{i}",
+          bm: "\\boldsymbol{m}",
+          bp: "\\boldsymbol{p}",
+          bq: "\\boldsymbol{q}",
+          br: "\\boldsymbol{r}",
+          bs: "\\boldsymbol{s}",
+          bt: "\\boldsymbol{t}",
+          bu: "\\boldsymbol{u}",
+          bv: "\\boldsymbol{v}",
+          bw: "\\boldsymbol{w}",
+          bx: "\\boldsymbol{x}",
+          by: "\\boldsymbol{y}",
+          bz: "\\boldsymbol{z}",
+
+          Acal: "\\mathcal{A}",
+          Bcal: "\\mathcal{B}",
+          Ccal: "\\mathcal{C}",
+          Dcal: "\\mathcal{D}",
+          Ecal: "\\mathcal{E}",
+          Fcal: "\\mathcal{F}",
+          Gcal: "\\mathcal{G}",
+          Hcal: "\\mathcal{H}",
+          Ical: "\\mathcal{I}",
+          Jcal: "\\mathcal{J}",
+          Kcal: "\\mathcal{K}",
+          Lcal: "\\mathcal{L}",
+          Mcal: "\\mathcal{M}",
+          Ncal: "\\mathcal{N}",
+          Ocal: "\\mathcal{O}",
+          Pcal: "\\mathcal{P}",
+          Qcal: "\\mathcal{Q}",
+          Rcal: "\\mathcal{R}",
+          Scal: "\\mathcal{S}",
+          Tcal: "\\mathcal{T}",
+          Ucal: "\\mathcal{U}",
+          Vcal: "\\mathcal{V}",
+          Wcal: "\\mathcal{W}",
+          Xcal: "\\mathcal{X}",
+          Ycal: "\\mathcal{Y}",
+          Zcal: "\\mathcal{Z}",
+
+          A: "\\mathbb{A}",
+          B: "\\mathbb{B}",
+          C: "\\mathbb{C}",
+          D: "\\mathbb{D}",
+          E: "\\mathbb{E}",
+          F: "\\mathbb{F}",
+          G: "\\mathbb{G}",
+          H: "\\mathbb{H}",
+          I: "\\mathbb{I}",
+          J: "\\mathbb{J}",
+          K: "\\mathbb{K}",
+          L: "\\mathbb{L}",
+          M: "\\mathbb{M}",
+          N: "\\mathbb{N}",
+          O: "\\mathbb{O}",
+          P: "\\mathbb{P}",
+          Q: "\\mathbb{Q}",
+          R: "\\mathbb{R}",
+          S: "\\mathbb{S}",
+          T: "\\mathbb{T}",
+          U: "\\mathbb{U}",
+          V: "\\mathbb{V}",
+          W: "\\mathbb{W}",
+          X: "\\mathbb{X}",
+          Y: "\\mathbb{Y}",
+          Z: "\\mathbb{Z}",
+
+          bAlpha: "\\boldsymbol{\\Alpha}",
+          bBeta: "\\boldsymbol{\\beta}",
+          bDelta: "\\boldsymbol{\\delta}",
+          bEta: "\\boldsymbol{\\eta}",
+          bGamma: "\\boldsymbol{\\Gamma}",
+          bLambda: "\\boldsymbol{\\Lambda}",
+          bOmega: "\\boldsymbol{\\Omega}",
+          bPhi: "\\boldsymbol{\\Phi}",
+          bPi: "\\boldsymbol{\\Pi}",
+          bPsi: "\\boldsymbol{\\Psi}",
+          bSigma: "\\boldsymbol{\\Sigma}",
+          bTau: "\\boldsymbol{\\tau}",
+          bXi: "\\boldsymbol{\\Xi}",
+          bLambda: "\\boldsymbol{\\Lambda}",
+
+          balpha: "\\boldsymbol{\\alpha}",
+          bbeta: "\\boldsymbol{\\beta}",
+          bepsilon: "\\boldsymbol{\\epsilon}",
+          bvarepsilon: "\\boldsymbol{\\varepsilon}",
+          bdelta: "\\boldsymbol{\\delta}",
+          blambda: "\\boldsymbol{\\lambda}",
+          bmu: "\\boldsymbol{\\mu}",
+          bphi: "\\boldsymbol{\\phi}",
+          bpi: "\\boldsymbol{\\pi}",
+          bpsi: "\\boldsymbol{\\psi}",
+          brho: "\\boldsymbol{\\rho}",
+          bsigma: "\\boldsymbol{\\sigma}",
+          btau: "\\boldsymbol{\\tau}",
+          bxi: "\\boldsymbol{\\xi}",
+          bEta: "\\boldsymbol{\\eta}",
+          bPhi: "\\boldsymbol{\\Phi}",
+          bPi: "\\boldsymbol{\\Pi}",
+          bPsi: "\\boldsymbol{\\Psi}",
+          bXi: "\\boldsymbol{\\Xi}",
+          blambda: "\\boldsymbol{\\lambda}",
+          bmu: "\\boldsymbol{\\mu}",
+          bphi: "\\boldsymbol{\\phi}",
+          bpi: "\\boldsymbol{\\pi}",
+          bpsi: "\\boldsymbol{\\psi}",
+          brho: "\\boldsymbol{\\rho}",
+          bsigma: "\\boldsymbol{\\sigma}",
+
+          curl: ["\\left\\lbrace#1\\right\\rbrace", 1],
+          floor: ["\\left\\lfloor#1\\right\\rfloor", 1],
+          ceil: ["\\left\\lceil#1\\right\\rceil", 1],
+          abs: ["\\left\\lvert#1\\right\\rvert", 1],
+          norm: ["\\left\\lVert#1\\right\\rVert", 1],
+
+          independent: "\\mathrel{\\perp\\!\\!\\perp}",
+
+          var: "\\mathrm{Var}",
+          cov: "\\mathrm{Cov}",
+          cor: "\\mathrm{Corr}",
+          diag: "\\mathrm{diag}",
+          rank: "\\mathrm{rank}",
+          vecc: "\\mathrm{vec}",
+
+          // a literal dollar sign inside math: \dollars 100
+          dollar: "\\$",
+
+          // define colors
+          red: ["{\\color[RGB]{185,64,71}{#1}}", 1],
+        }
+      }
+    });
+    </script>
+    <script
+      src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+      integrity="sha256-pasqAKBDmFT4eHoN2ndd6lN370kFiGUFyTiUHWhU7k8="
+      crossorigin="anonymous">
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/fnaufel/xaringan-smartify/smartify.min.js"></script>
+    <link rel="stylesheet" href="theme/xaringan-themer.css" type="text/css" />
+    <link rel="stylesheet" href="theme/custom.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Introduction to the Financial Market
+]
+.author[
+### Instructor: Menghan Yuan
+]
+.date[
+### Fall 2026
+]
+
+---
+
+
+
+
+
+
+
+
+
+
+
+class: inverse, center, middle
+
+# Learning Outcomes
+
+---
+
+class: center-v
+
+- Understand the role of the financial market and its participants
+
+- Differentiate between real and financial assets
+
+- Identify the financial markets in which the different financial instruments are traded
+
+- Understand how assets are traded in the financial market
+
+---
+class: inverse, center, middle
+# The Financial Market
+---
+
+## The Financial Market
+
+&lt;img src="images/financial_market_participants.png" alt="participants in the financial market" style="display: block; margin-right: auto; margin-left: auto; zoom:60%;" /&gt;
+
+---
+
+## Role of the Financial Market
+
+- Facilitates the **investment process**
+
+- Ensures **efficient capital allocation** through the dissemination of accurate information
+
+- Enables economic entities to **time their consumption**
+
+- Facilitates **risk management** through the reallocation of risk based on risk appetite
+
+- Facilitates the stability and longevity of business organizations through the **separation of ownership and management**
+
+---
+class: inverse, center, middle
+# Financial Assets
+---
+
+## Real and Financial Assets
+
+**Real Assets**
+
+- represent the productive units in the economy
+- have intrinsic value
+- are less liquid than financial assets
+  - *E.g., intellectual property, factories, land, buildings, raw materials*
+
+**Financial Assets**
+
+- represent contractual claims to real assets
+  - *E.g., equity shares represent a claim to the assets (and profits) of a company*
+- always have a corresponding liability
+  - *E.g., a Treasury bond is an asset to you but a liability to the issuing government*
+- derive their value from the contractual obligation of the counterparty
+
+---
+
+## Financial Assets
+
+Three broad classes of financial assets:
+
+- **Fixed-income securities** represent a claim to a **fixed** and **predetermined** stream of income
+  - *E.g., Treasury bills, corporate bonds*
+
+- **Equity securities** represent a stake in the residual value (net assets) of a company
+  - *E.g., ordinary shares, preference shares*
+
+- **Derivative securities** derive their value from the value of an underlying financial asset
+  - *E.g., futures, options*
+
+---
+
+## Fixed-Income Instruments I
+
+**Sovereign fixed-income instruments:**
+
+- Issued by sovereign governments
+- Sovereign short-term bills have short maturity, *e.g., Treasury bills*
+- Sovereign bonds have longer maturity, *e.g., Treasury bonds*
+
+**Corporate fixed-income instruments:**
+
+- Issued by corporate entities
+- Short-term instruments, *e.g., commercial papers*
+- Long-term instruments, *e.g., corporate bonds*
+
+---
+
+## Fixed-Income Instruments II
+
+**Certificate of Deposit / Fixed deposit**
+
+- Time-fixed deposit held with a deposit institution, *e.g., banks*
+- Pays interest and capital only at maturity
+
+**Asset-Backed Security:**
+
+- Is a pool of fixed-income assets, *e.g., mortgage loans*
+- Cashflow is derived from the pool of assets
+- Issued through a Special Purpose Entity (SPE)
+
+---
+
+## Equity Instruments
+
+**Preference share certificate:**
+
+- Promises fixed dividend payments to the holder of the certificate
+- Accumulates any dividend not paid to the preference shareholder in any period
+- When a dividend is declared, preference shareholders have the right to all accumulated dividend payments before ordinary shareholders
+- Preference shareholders **do not** have voting rights
+
+**Ordinary share certificate:**
+
+- Conveys voting rights to the holder
+- The holder is not guaranteed dividends unless dividends are declared
+- Ordinary shareholders are the most vulnerable to the agency issue
+
+---
+
+## Derivative Contracts I
+
+**Forward/Futures contract:**
+
+- is a *binding* agreement to deliver a financial asset for a predetermined price at the maturity of the contract
+- **Forward contracts** are *customized* contracts that trade over-the-counter
+- **Futures contracts** are *standardized* and exchange-traded contracts
+
+**Swap contracts:**
+
+- an agreement to exchange periodic cashflows based on a notional amount
+
+---
+
+## Derivative Contracts II
+
+**Option contracts:**
+
+- **Call options** give the holder the right *without any obligation* to ***buy*** the underlying asset at the exercise price.
+
+- **Put options** give the holder the right *without any obligation* to **sell** the underlying asset at the exercise price.
+
+- **European options** are only exercisable at maturity.
+
+- **American options** can be exercised at any time before maturity.
+
+---
+class: inverse, center, middle
+# Financial Market Participants
+---
+
+## Financial Market Intermediaries I
+
+**Brokers:**
+
+- Facilitate trading by connecting buyers and sellers
+- Execute trades on behalf of their clients
+
+**Dealers:**
+
+- Facilitate trades by trading with clients
+- Move liquidity across time
+
+**Securitizers:**
+
+- Create new financial instruments
+  - *E.g., Special Purpose Entities*
+
+---
+
+## Financial Market Intermediaries II
+
+**Investment Banks:**
+
+- Advise firms on financing issues such as IPOs, corporate bond issues, mergers and acquisitions
+- Act as underwriters during IPOs
+
+**Credit Rating Agencies:**
+
+- Rate the creditworthiness of bonds based on the likelihood of default
+
+**Financial Analysts:**
+
+- Analyse financial data and generate market information
+- Help determine the value of financial instruments
+
+---
+
+## Financial Market Intermediaries III
+
+**Clearing houses:**
+
+- Arrange final settlement of trades
+- Guarantee futures contracts against counterparty risk
+
+**Exchanges:**
+
+- Platform for physical or electronic trading
+- Public exchanges are either self-regulating or overseen by a government agency
+  - *E.g., Oslo Børs, New York Stock Exchange*
+- Private exchanges function as brokers and are not as strictly regulated
+  - *E.g., Alternative Trading Systems or dark pools*
+
+---
+
+## Market Regulators
+
+**Government Regulatory Agencies:**
+
+- Ensure financial markets are fair and orderly by either
+
+  - overseeing operations and transactions within the exchange
+
+  **OR**
+
+  - empowering public exchanges with regulatory authority over their members
+
+- *E.g., Securities and Exchange Commission, The Financial Supervisory Authority of Norway (Finanstilsynet)*
+
+---
+class: inverse, center, middle
+# Financial Market Organization
+---
+
+## Primary Capital Market
+
+The market for **newly issued** securities of a company.
+
+- **Initial Public Offering (IPO)** is the first time the company offers shares to the public.
+
+- **Seasoned Equity Offering (SEO)** is the additional issue of shares by a company that is already publicly listed
+
+- **Shelf registration**: a form of SEO where a public company slowly sells shares that were already registered
+
+- **Private placement** is the sale of the shares of privately owned companies to individuals or venture capitalist firms
+
+---
+
+## Secondary Financial Markets
+
+**The Secondary Capital Market:**
+
+- The market for subsequent trading of a previously issued security
+- Secondary markets may be organized as dealer markets or auction markets (i.e., stock exchanges)
+
+**The Money Market:**
+
+- The market for trading short-term fixed-income instruments, *e.g., Treasury bills*
+- The money market is organized as a dealer / over-the-counter market
+
+??? 
+
+Distinguish SEO from secondary market trading:
+
+- SEO: the company is issuing new shares to raise capital. 
+- Secondary market trading: investors are trading existing shares among themselves.
+
+---
+
+## Financial Market Structures
+
+**Broker-driven Markets:**
+
+- Rely on brokers to assemble the market or organize trading
+- Ideal for assets of a unique nature (heterogeneous and difficult to standardize), *e.g., the real estate market*
+
+**Dealer-driven Markets:**
+
+- Trading primarily occurs through dealers, *e.g., the bond market*
+
+**Auction / Open outcry Markets:**
+
+- Traders meet to trade with each other, or delegate their brokers to trade on their behalf through trading instructions, *e.g., stock exchanges*
+
+---
+class: example-block
+
+## Identifying Market Structures
+
+
+Which type of market are the following assets predominantly traded in?
+
+&lt;ol type="a"&gt;
+&lt;li&gt;Used cars&lt;/li&gt;
+&lt;li&gt;Artworks&lt;/li&gt;
+&lt;li&gt;Rare coins&lt;/li&gt;
+&lt;/ol&gt;
+
+---
+class: inverse, center, middle
+# Trading in the Financial Market
+---
+
+## Trading Strategies
+
+**Hedgers:**
+
+- Trade for risk management purposes
+- Rely on available liquidity within the financial market
+
+**Information-driven / Speculative traders:**
+
+- Trade to capitalize on superior information about the market
+- Provide liquidity to the financial market
+
+**Arbitrage traders:**
+
+- Trade to capitalize on price differentials across markets or instruments
+- Provide liquidity to the financial market
+
+---
+
+## Long Trade Position
+
+A **position** in an asset
+
+- is the quantity of a financial instrument that an entity owns or owes.
+
+**A long trade:**
+
+- Involves the purchase or ownership of the investment instrument
+- Gains from price appreciation
+- Has unlimited gain possibilities and limited possibility for losses
+
+---
+
+## Short Trade Positions
+
+**A short trade:**
+
+- Involves selling a previously owned or borrowed investment instrument
+
+- Gains from price depreciation
+  - *i.e., betting against the market*
+
+- Has limited gain possibilities and unlimited loss possibilities
+
+- Is a high-risk position and is banned in some exchanges
+
+---
+
+## Trading on Margin
+
+**A margin trade** involves borrowing funds to finance a long position in an investment security.
+
+**The margin loan** is the amount borrowed from a broker to leverage a position.
+
+The **call money rate** is the interest charged by the broker on the margin loan.
+
+The **leverage ratio** indicates how much riskier a leveraged position is relative to an unleveraged position.
+
+`$$\text{Leverage Ratio} = \frac{\text{Value of a position}}{\text{Value of the equity investment in the position}}$$`
+
+---
+
+## The Margin Account
+
+- A **margin account** is a trading account held with a broker for trade positions involving margin trades, short trades, and futures contracts.
+
+- Margin accounts are subject to different reserve requirements while the trade position remains open:
+  - **Initial margin**: minimum equity required at the beginning of the trade
+  - **Maintenance margin**: minimum equity required while the trade position is open
+  - **Margin calls**: request from the broker to refill the margin account if the balance falls below the maintenance margin requirement
+
+---
+class: example-block
+## Return on Margin Trade
+
+Ingrid buys 400 shares at NOK 75 per share on margin. The initial margin requirement is 40%, and she borrows the rest from her broker. If the share price rises by 8%, what is the percentage return on Ingrid's equity investment, ignoring interest on the margin loan and transaction costs?  
+Answer: 20%
+
+
+---
+
+## Types of Trade Orders
+
+- A **market order** instructs the broker to obtain the best price immediately available when filling the order.
+
+- A **limit order** instructs the broker to obtain the best price, but imposes a ceiling (on purchase orders) or floor (on sale orders).
+
+- A **marketable limit order** sets a more aggressive limit, e.g., a ceiling (floor) limit that is higher (lower) than or close to the market price.
+
+- **Stop orders** are orders that are triggered when a security's price reaches a specified *stop price*.
+  - A **stop-sell order** instructs the broker to sell if the price of the security falls below the stop price.
+
+  - A **stop-buy order** instructs the broker to buy if the price of the security rises above the stop price.
+
+---
+class: inverse, center, middle
+
+# The End
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "ratio": "16:9",
+  "slideNumberFormat": "%current%/%total%",
+  "countIncrementalSlides": false,
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "highlightSpans": true
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+<script src="theme/example-numbering.js"></script>
+<script type="text/javascript">smartify();</script>
+<script>
+(function () {
+  // Leave the title slide and the `inverse` section dividers out of the slide
+  // count, so the numbering reflects content slides only -- on screen and in
+  // the PDF alike.
+  //
+  // Why not remark's `count: false`? Because in remark that marks a slide as a
+  // *continuation* of the one before it, so xaringan tags the PREVIOUS slide
+  // `has-continuation`, and xaringan's own print stylesheet carries
+  // `@media print { .has-continuation { display: none } }`. The net effect is
+  // that the slide immediately before every divider silently vanishes from the
+  // PDF. Renumbering after the fact leaves remark's slide model untouched.
+  function renumber() {
+    // Scope to the real deck: xaringanExtra's tile view clones every container.
+    var containers = document.querySelectorAll(
+      '.remark-slides-area > .remark-slide-container');
+    if (!containers.length) return;
+
+    var items = [];
+    containers.forEach(function (c) {
+      var content = c.querySelector('.remark-slide-content');
+      if (!content) return;
+      items.push({
+        container: c,
+        skip: content.classList.contains('title-slide') ||
+              content.classList.contains('inverse'),
+        // Intermediate state of an incremental (`--`) slide: shares its number.
+        intermediate: c.classList.contains('has-continuation')
+      });
+    });
+
+    var total = items.filter(function (it) {
+      return !it.skip && !it.intermediate;
+    }).length;
+
+    var n = 0;
+    items.forEach(function (it) {
+      var el = it.container.querySelector('.remark-slide-number');
+      if (!el) return;
+      if (it.skip) { el.style.visibility = 'hidden'; return; }
+      el.textContent = (it.intermediate ? n + 1 : ++n) + '/' + total;
+    });
+  }
+
+  if (document.querySelector('.remark-slides-area')) renumber();
+  else window.addEventListener('load', renumber);
+})();
+</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>

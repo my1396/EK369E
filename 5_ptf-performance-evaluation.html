@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Portfolio Performance Evaluation</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Instructor: Menghan Yuan" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <script src="libs/jquery/jquery-3.6.0.min.js"></script>
+    <script src="libs/mark.js/mark.min.js"></script>
+    <link href="libs/xaringanExtra-search/search.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra-search/search.js"></script>
+    <script>window.addEventListener('load', function() { window.xeSearch = new RemarkSearch({"position":"bottom-left","caseSensitive":false,"showIcon":true,"autoSearch":true}) })</script>
+    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
+    <script src="libs/tile-view/tile-view.js"></script>
+    <script src="libs/kePrint/kePrint.js"></script>
+    <link href="libs/lightable/lightable.css" rel="stylesheet" />
+    <!-- MathJax V2 Configuration -->
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      TeX: {
+        extensions: ["color.js"], // load the color extension, support color names, RGB, and grey-scale color spaces
+        equationNumbers: { autoNumber: "AMS" }, // use ams rules to number equations
+        Macros: {
+          water: "{H_2O}",
+          bold: ["{\\boldsymbol #1}", 1],  // use \bold as a shorthand
+          indep: "{\\perp \\!\\!\\! \\perp}",
+          vect: ["\\mathbf{#1}", 1],
+          mat: ["\\mathbf{#1}", 1],
+
+          bA: "\\boldsymbol{A}",
+          bB: "\\boldsymbol{B}",
+          bC: "\\boldsymbol{C}",
+          bD: "\\boldsymbol{D}",
+          bE: "\\boldsymbol{E}",
+          bF: "\\boldsymbol{F}",
+          bG: "\\boldsymbol{G}",
+          bH: "\\boldsymbol{H}",
+          bI: "\\boldsymbol{I}",
+          bJ: "\\boldsymbol{J}",
+          bK: "\\boldsymbol{K}",
+          bL: "\\boldsymbol{L}",
+          bM: "\\boldsymbol{M}",
+          bN: "\\boldsymbol{N}",
+          bP: "\\boldsymbol{P}",
+          bQ: "\\boldsymbol{Q}",
+          bR: "\\boldsymbol{R}",
+          bS: "\\boldsymbol{S}",
+          bT: "\\boldsymbol{T}",
+          bU: "\\boldsymbol{U}",
+          bV: "\\boldsymbol{V}",
+          bW: "\\boldsymbol{W}",
+          bX: "\\boldsymbol{X}",
+          bY: "\\boldsymbol{Y}",
+          bZ: "\\boldsymbol{Z}",
+          ba: "\\boldsymbol{a}",
+          bb: "\\boldsymbol{b}",
+          bc: "\\boldsymbol{c}",
+          bd: "\\boldsymbol{d}",
+          be: "\\boldsymbol{e}",
+          bg: "\\boldsymbol{g}",
+          bh: "\\boldsymbol{h}",
+          bi: "\\boldsymbol{i}",
+          bm: "\\boldsymbol{m}",
+          bp: "\\boldsymbol{p}",
+          bq: "\\boldsymbol{q}",
+          br: "\\boldsymbol{r}",
+          bs: "\\boldsymbol{s}",
+          bt: "\\boldsymbol{t}",
+          bu: "\\boldsymbol{u}",
+          bv: "\\boldsymbol{v}",
+          bw: "\\boldsymbol{w}",
+          bx: "\\boldsymbol{x}",
+          by: "\\boldsymbol{y}",
+          bz: "\\boldsymbol{z}",
+
+          Acal: "\\mathcal{A}",
+          Bcal: "\\mathcal{B}",
+          Ccal: "\\mathcal{C}",
+          Dcal: "\\mathcal{D}",
+          Ecal: "\\mathcal{E}",
+          Fcal: "\\mathcal{F}",
+          Gcal: "\\mathcal{G}",
+          Hcal: "\\mathcal{H}",
+          Ical: "\\mathcal{I}",
+          Jcal: "\\mathcal{J}",
+          Kcal: "\\mathcal{K}",
+          Lcal: "\\mathcal{L}",
+          Mcal: "\\mathcal{M}",
+          Ncal: "\\mathcal{N}",
+          Ocal: "\\mathcal{O}",
+          Pcal: "\\mathcal{P}",
+          Qcal: "\\mathcal{Q}",
+          Rcal: "\\mathcal{R}",
+          Scal: "\\mathcal{S}",
+          Tcal: "\\mathcal{T}",
+          Ucal: "\\mathcal{U}",
+          Vcal: "\\mathcal{V}",
+          Wcal: "\\mathcal{W}",
+          Xcal: "\\mathcal{X}",
+          Ycal: "\\mathcal{Y}",
+          Zcal: "\\mathcal{Z}",
+
+          A: "\\mathbb{A}",
+          B: "\\mathbb{B}",
+          C: "\\mathbb{C}",
+          D: "\\mathbb{D}",
+          E: "\\mathbb{E}",
+          F: "\\mathbb{F}",
+          G: "\\mathbb{G}",
+          H: "\\mathbb{H}",
+          I: "\\mathbb{I}",
+          J: "\\mathbb{J}",
+          K: "\\mathbb{K}",
+          L: "\\mathbb{L}",
+          M: "\\mathbb{M}",
+          N: "\\mathbb{N}",
+          O: "\\mathbb{O}",
+          P: "\\mathbb{P}",
+          Q: "\\mathbb{Q}",
+          R: "\\mathbb{R}",
+          S: "\\mathbb{S}",
+          T: "\\mathbb{T}",
+          U: "\\mathbb{U}",
+          V: "\\mathbb{V}",
+          W: "\\mathbb{W}",
+          X: "\\mathbb{X}",
+          Y: "\\mathbb{Y}",
+          Z: "\\mathbb{Z}",
+
+          bAlpha: "\\boldsymbol{\\Alpha}",
+          bBeta: "\\boldsymbol{\\beta}",
+          bDelta: "\\boldsymbol{\\delta}",
+          bEta: "\\boldsymbol{\\eta}",
+          bGamma: "\\boldsymbol{\\Gamma}",
+          bLambda: "\\boldsymbol{\\Lambda}",
+          bOmega: "\\boldsymbol{\\Omega}",
+          bPhi: "\\boldsymbol{\\Phi}",
+          bPi: "\\boldsymbol{\\Pi}",
+          bPsi: "\\boldsymbol{\\Psi}",
+          bSigma: "\\boldsymbol{\\Sigma}",
+          bTau: "\\boldsymbol{\\tau}",
+          bXi: "\\boldsymbol{\\Xi}",
+          bLambda: "\\boldsymbol{\\Lambda}",
+
+          balpha: "\\boldsymbol{\\alpha}",
+          bbeta: "\\boldsymbol{\\beta}",
+          bepsilon: "\\boldsymbol{\\epsilon}",
+          bvarepsilon: "\\boldsymbol{\\varepsilon}",
+          bdelta: "\\boldsymbol{\\delta}",
+          blambda: "\\boldsymbol{\\lambda}",
+          bmu: "\\boldsymbol{\\mu}",
+          bphi: "\\boldsymbol{\\phi}",
+          bpi: "\\boldsymbol{\\pi}",
+          bpsi: "\\boldsymbol{\\psi}",
+          brho: "\\boldsymbol{\\rho}",
+          bsigma: "\\boldsymbol{\\sigma}",
+          btau: "\\boldsymbol{\\tau}",
+          bxi: "\\boldsymbol{\\xi}",
+          bEta: "\\boldsymbol{\\eta}",
+          bPhi: "\\boldsymbol{\\Phi}",
+          bPi: "\\boldsymbol{\\Pi}",
+          bPsi: "\\boldsymbol{\\Psi}",
+          bXi: "\\boldsymbol{\\Xi}",
+          blambda: "\\boldsymbol{\\lambda}",
+          bmu: "\\boldsymbol{\\mu}",
+          bphi: "\\boldsymbol{\\phi}",
+          bpi: "\\boldsymbol{\\pi}",
+          bpsi: "\\boldsymbol{\\psi}",
+          brho: "\\boldsymbol{\\rho}",
+          bsigma: "\\boldsymbol{\\sigma}",
+
+          curl: ["\\left\\lbrace#1\\right\\rbrace", 1],
+          floor: ["\\left\\lfloor#1\\right\\rfloor", 1],
+          ceil: ["\\left\\lceil#1\\right\\rceil", 1],
+          abs: ["\\left\\lvert#1\\right\\rvert", 1],
+          norm: ["\\left\\lVert#1\\right\\rVert", 1],
+
+          independent: "\\mathrel{\\perp\\!\\!\\perp}",
+
+          var: "\\mathrm{Var}",
+          cov: "\\mathrm{Cov}",
+          cor: "\\mathrm{Corr}",
+          diag: "\\mathrm{diag}",
+          rank: "\\mathrm{rank}",
+          vecc: "\\mathrm{vec}",
+
+          // a literal dollar sign inside math: \dollars 100
+          dollar: "\\$",
+
+          // define colors
+          red: ["{\\color[RGB]{185,64,71}{#1}}", 1],
+        }
+      }
+    });
+    </script>
+    <script
+      src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+      integrity="sha256-pasqAKBDmFT4eHoN2ndd6lN370kFiGUFyTiUHWhU7k8="
+      crossorigin="anonymous">
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/fnaufel/xaringan-smartify/smartify.min.js"></script>
+    <link rel="stylesheet" href="theme/xaringan-themer.css" type="text/css" />
+    <link rel="stylesheet" href="theme/custom.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Portfolio Performance Evaluation
+]
+.author[
+### Instructor: Menghan Yuan
+]
+.date[
+### Fall 2026
+]
+
+---
+
+
+
+
+
+
+
+
+
+
+# Agenda
+
+.center-v[
+
+.pull-layout-v.split-40-60[
+.pull-left[
+- Return Concepts Review
+  - Simple and Log Returns
+  - Relationship between the Two
+  - Cumulative Returns Across Periods
+
+- Risk Measures
+  - Volatility
+  - Calculating Portfolio Risk
+  - Skewness and Kurtosis
+  - Downside Risk Measures
+]
+.pull-right[
+- Risk-adjusted Returns
+  - Sharpe Ratio
+  - Beta-adjusted Measures: Treynor and Jensen's Alpha
+  - Information Ratio
+  - Choosing the Right Measure
+  - Risk Decomposition
+
+- Empirical Case Study: ARKK against the S&amp;P 500
+]
+]
+]
+---
+class: inverse, center, middle
+# Return Concepts Review
+
+---
+.tight-top.tight-bottom[
+## Review of Return Measures
+]
+
+Refer to "Stock market rate of return and their characteristics" by Sabina for details.
+
+- **Simple Return**: `\(R_t\)` measures the rate of return from `\(t-1\)` to `\(t\)`. 
+  `$$\red{R_t} = \frac{P_t-P_{t-1}}{P_{t-1}} = \frac{P_t}{P_{t-1}}-1$$`
+
+- **Log Return**: `\(r_t\)` is the continuously compounded return from `\(t-1\)` to `\(t\)`.
+  `$$\red{r_t} = \ln P_t - \ln P_{t-1} = \ln \frac{P_t}{P_{t-1}}$$`
+
+- **Relationship**: 
+  `$$\red{r_t = \ln (R_t+1)} \Longleftrightarrow R_t = e^{r_t}-1$$`
+
+---
+.tight-top[
+### Relationship between Simple and Log Returns
+]
+.pull-layout-v.split-40-60[
+.pull-left[
+.center-v[
+&lt;div class="figure" style="text-align: center"&gt;
+&lt;img src="5_ptf-performance-evaluation_files/figure-html/log-return-plot-1.png" alt="Figure: Relationship between Simple and Continuously Compounded Returns" width="504" /&gt;
+&lt;p class="caption"&gt;Figure: Relationship between Simple and Continuously Compounded Returns&lt;/p&gt;
+&lt;/div&gt;
+]
+]
+
+
+.pull-right[
+**Portfolio return:**
+- Simple return is additive across assets: `\(R_P = \sum_{i=1}^N w_iR_i\)`
+- Log return is *not*: `\(r_p = \ln(R_P+1)\)`&lt;sup&gt;[1]&lt;/sup&gt;
+
+**Multiperiod Returns**
+
+- For simple returns, the cumulative return from time `\(0\)` to time `\(T\)` is given by:
+  `$$R_{0:T} = \Pi_{t=1}^T (1+R_t) -1.$$`
+
+- Log return is additive across time:
+  `$$r_{0:T} = \sum_{t=1}^T r_t = \ln(R_{0:T}+1) .$$`
+
+.small-text[
+&lt;sup&gt;[1]&lt;/sup&gt;There is a *typo* in Sabina's notes page 5. Correct formula for *portfolio log return*: `\(r_P=\ln\left(\sum_{i=1}^N w_iR_i + 1\right)\)`
+]
+]
+]
+
+---
+class: example-block
+.small-text[
+## Tracking Investment Performance Across Periods
+]
+Alex is tracking the performance of his investment over three consecutive periods. The simple rate of returns for each period are as follows:
+`$$[2\%, -1\%, 3\%]$$`
+
+(a) Calculate the **cumulative simple return** from period 0 to period 3.  
+(b) Calculate the **cumulative log return** from period 0 to period 3.  
+(c) Verify the relationship between the cumulative simple return and cumulative log return.
+
+---
+class: inverse, center, middle
+# Risk Measures
+
+---
+## Volatility
+
+The standard deviation of returns is usually called volatility.
+
+`$$\begin{aligned}
+\text{Variance}: \sigma_p^2 &amp;= \frac{1}{T-1} \sum_{t=1}^T (r_{p,t}-\bar{r}_p)^2 \\
+\text{Volatility}: \sigma_p &amp;= \sqrt{\sigma_p^2} \\
+\text{Annualized Volatility}: \sigma_{p}^A &amp;= \red{\sqrt{12}} \times \sigma_p \\
+\end{aligned}$$`
+
+where we assume monthly portfolio returns `\(r_{p,t}\)`, `\(t=1,2,\ldots,T\)`.
+
+---
+class: example-block
+## Calculating Portfolio Risk
+Daniel is tracking his portfolio’s performance over the past 7 months. The monthly returns (in decimals) are:
+`$$[2\%,\; -1\%,\; 3\%,\; 0\%,\; -2\%,\; 1\%,\; 1.5\%]$$`
+He wants to understand how risky his portfolio is by calculating volatility and annualized volatility.
+
+(a) Calculate the monthly volatility.  
+(b) Calculate the annualized volatility.  
+
+---
+## Skewness and Kurtosis
+
+- Skewness measures the asymmetry of the return distribution around its mean. It is the third (normalized) moment about the mean.
+  - Positive skewness indicates a distribution with an asymmetric tail extending towards more positive values.
+  - Negative skewness indicates a distribution with an asymmetric tail extending towards more negative values.
+
+- Kurtosis measures the "tailedness" of the return distribution. It is the fourth (normalized) moment about the mean.
+  - Kurtosis greater than 3 indicates a distribution with heavier tails than a normal distribution.
+  - Kurtosis less than 3 indicates a distribution with lighter tails than a normal distribution.
+
+---
+class: example-block
+
+## Recognize the Distribution Shape
+
+.pull-left[
+Which of the following distributions has 
+
+- positive skewness, 
+- negative skewness, 
+- high kurtosis, and
+- low kurtosis?
+]
+
+.pull-right[
+&lt;img src="images/skewness.png" width="600px"&gt;&lt;br&gt;
+&lt;img src="images/kurtosis.png" width="600px"&gt;
+]
+
+---
+
+## Downside Risk Measures
+
+When the return distribution is asymmetric (skewed), investors use additional risk measures that focus on describing the potential losses.
+
+- The **Semi-Deviation** is the calculation of the variability of returns below the mean return.
+  `$$\begin{aligned}
+  \text{Semi } \sigma_p &amp;= \sqrt{\frac{1}{T-1}\textstyle \sum_{t=1}^T \big[\min(r_{p,t}-\bar{r}_p, 0)\big]^2 } \\
+  \text{Annualized Semi } \sigma_p^A &amp;= \text{Semi } \sigma_p \times \sqrt{12}
+  \end{aligned}$$`
+  where `\(n\)` is *either* the number of observations of the entire series *or* the number of observations in the subset of the series falling below the average.
+
+---
+
+## Downside Risk Measures
+
+- **Value-at-Risk** (VaR) measures the potential loss in value of a risky asset or portfolio over a defined period for a given confidence interval.
+
+  - A `\(\alpha\)` VaR means that the probability of a loss greater than VaR is (at most) `\((\alpha)\)` while the probability of a loss less than VaR is (at least) `\(1-\alpha\)`.
+
+      - For example, a one-day `\(1\%\)` VaR of $1 million implies the portfolio has a `\(1\%\)` chance that the value of the asset drops more than $1 million over one day.
+
+      - In other words, there is a `\(99\%\)` probability that the asset makes a profit or lose less than $1 million over a day.
+
+  - Assuming normally distributed returns, the 1% VaR can be calculated as: 
+    `$$\text{VaR(1%)}=\text{Mean}-2.33\cdot \text{SD}$$`
+    where 2.33 is the critical value of the standard normal distribution at the 1% level.
+
+  - To obtain a sample estimate of 1% VaR, sort the returns in ascending order and select the return at the `\(1\)`st percentile.
+
+---
+
+## Downside Risk Measures
+
+.center-v[
+- **Expected Shortfall** (ES) is the expected value of the loss, given the loss is greater than the VaR.
+  `$$\text{ES}(\alpha) = E[r_p \vert r_p \leq VaR(\alpha)]$$`
+  
+  - Relationship with VaR: VaR is the most optimistic measure of bad-case outcomes as it takes the smallest loss of all these cases, while ES informs the expected loss given that we find ourselves in one of the worst-case scenarios. 
+  
+  - Using a sample of historical returns, we would estimate the 1% expected shortfall by identifying the worst 1% of all observations and taking their average.
+]
+
+---
+class: example-block
+## Calculating Downside Risk Measures
+
+Sofia wants to measure the downside risk of her portfolio. She has collected the following monthly returns from her portfolio over ten months:
+`$$[3\%, -2\%, 5\%, -4\%, 1\%, -1\%, 2\%, -3\%, 4\%, -2\%]$$`
+&lt;ol type="a"&gt;
+  &lt;li&gt;Using the formula for &lt;strong&gt;semi-deviation&lt;/strong&gt;, calculate Sofia’s monthly semi-deviation.&lt;/li&gt;
+  &lt;li&gt;Annualize Sofia’s semi-deviation using the formula for &lt;strong&gt;annualized semi-deviation&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+
+---
+class: example-block, example-cont
+## Calculating Downside Risk Measures
+
+Recall Sofia’s ten monthly returns:
+`$$[3\%, -2\%, 5\%, -4\%, 1\%, -1\%, 2\%, -3\%, 4\%, -2\%]$$`
+&lt;ol type="a" start="3"&gt;
+  &lt;li&gt;Sofia now wants to compute a simple &lt;strong&gt;Value-at-Risk (VaR)&lt;/strong&gt; at the 5% level. Assume her portfolio is worth $10 million and the monthly returns are &lt;em&gt;normally distributed&lt;/em&gt; with mean equal to the sample mean and standard deviation equal to the semi-deviation you calculated. 
+  &lt;ul&gt;&lt;li&gt;What is her one-month 5% VaR in dollars? Critical values of standard normal distribution: \(z_{0.005}=2.58,\) \(z_{0.025}=1.96,\) \(z_{0.05}=1.64\) &lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;If Sofia’s one-month 5% VaR is the value you computed above, what does this mean in words about the probability of losses in her portfolio?&lt;/li&gt;
+&lt;/ol&gt;
+
+---
+class: inverse, center, middle
+# Risk-adjusted Returns
+
+---
+## Sharpe Ratio
+
+Sharpe ratio measures the portfolio's excess return per unit of standard deviation.
+
+Assuming we observe **monthly returns**, `\(r_{p,t},\)` `\(t=1,2,\ldots,n\)`, for a portfolio `\(p\)` over `\(n\)` months.
+
+`$$\begin{aligned}
+\text{Sharpe Ratio} &amp;= S_p = \frac{\bar{r}_p-\bar{r}_f}{\sigma_p} \\
+\text{Annualized Sharpe Ratio} &amp;= S_p^A = \frac{\bar{r}_p-\bar{r}_f}{\sigma_p} \times \sqrt{12}
+\end{aligned}$$`
+
+where **both** means are **arithmetic**:
+
+`$$\bar{r}_p = \frac{1}{n}\sum_{t=1}^{n} r_{p,t}, \qquad \bar{r}_f = \frac{1}{n}\sum_{t=1}^{n} r_{f,t}$$`
+
+The Sharpe ratio comes from **single-period** mean-variance theory: the numerator estimates the one-period *expected* excess return, and the arithmetic mean is its unbiased estimator.
+
+---
+
+## Beta Coefficient-adjusted Measures
+
+An alternative risk measure is the beta coefficient based on the single index model:
+&lt;!-- Using Sabina's notation --&gt;
+`$$r_p = \alpha_p + \beta_p r_m + \varepsilon_p$$`
+
+where `\(\beta_p=\frac{\cov(r_p, r_m)}{\var(r_m)}=\rho_{p,m}\frac{\sigma_p}{\sigma_m}.\)` 
+
+&lt;!-- `$$r_{i,t} - r_{f,t} = \alpha_i + \beta_i \,(r_{m,t} - r_{f,t}) + \varepsilon_{i,t} .$$`
+The OLS `\(\beta_i\)` estimate can be expressed as
+
+`$$\hat{\beta}_i = \frac{\text{Cov}(R_{i}^e, R_{m}^e)}{\text{Var}(R_{m}^e)}$$`
+where 
+
+- `\(R^e_i=r_i-r_f\)` stands for the excess return on asset `\(i\)`, and
+- `\(R^e_m=r_m-r_f\)` stands for the excess return on the market index.
+
+In practice, beta can be estimated using raw returns rather than excess returns, i.e.,
+`$$\hat{\beta}_i = \frac{\text{Cov}(r_i, r_m)}{\text{Var}(r_m)} .$$` --&gt;
+
+
+- **Treynor ratio** is a variant of Sharpe ratio. It substitute the standard deviation in Sharpe ratio with the beta coefficient.
+  `$$\text{Treynor Ratio}_p = \frac{\bar{r}_p-\bar{r}_f}{\beta_p}$$`
+
+- **Jensen's alpha** measures the average return on the portfolio in excess of what predicted by the CAPM, given the portfolio's beta and the average market return.
+  `$$\alpha_p^J = \bar{r}_p - \left[\bar{r}_f + \beta_p (\bar{r}_m - \bar{r}_f)\right]$$`
+  - Differentiate Jensen's alpha from the alpha coefficient in the single index model. The former is a performance measure, while the latter is a regression coefficient.
+  - In performance evaluation, *"Alpha" means Jensen's alpha*, unless otherwise specified.
+  &lt;!-- `$$\alpha_p = \bar{r}_p - \left[\bar{r}_f + \beta_p(\bar{r}_m-\bar{r}_f)\right]$$` --&gt;
+
+
+---
+## Information Ratio
+
+The **information ratio**, on the other hand, measures the portfolio performance &lt;u&gt;against a comparable benchmark&lt;/u&gt; rather than the risk-free rate. 
+
+The information ratio is the &lt;u&gt;*active return*&lt;/u&gt; per unit of &lt;u&gt;*active risk*&lt;/u&gt;. It measures the excess return per unit of nonsystematic risk that in principle could be diversified away by holding a market index ­portfolio.
+
+Assuming we observe **monthly returns**, `\(r_{p,t},\)` `\(t=1,2,\ldots,n\)`, for a portfolio `\(p\)` over `\(n\)` months, and the corresponding benchmark returns `\(r_{m,t}\)`. `\(\sigma_{p-m}\)` is the standard deviation of the return *difference* `\(r_{p,t}-r_{m,t}\)` (**the tracking error**).
+
+`$$\begin{aligned}
+\text{Information Ratio} &amp;= \text{IR}_p = \frac{\bar{r}_p-\bar{r}_m}{\sigma_{p-m}} \\
+\text{Annualized Information Ratio} &amp;= \text{IR}_p^A = \frac{\bar{r}_p-\bar{r}_m}{\sigma_{p-m}} \times \sqrt{12}
+\end{aligned}$$`
+
+Alternative definition: You may also see the information ratio expressed as the ratio of the *portfolio's alpha*, `\(\bar{r}_p - \left[\bar{r}_f + \beta_p (\bar{r}_m - \bar{r}_f)\right],\)` to its tracking error. But here we use the definition above.
+
+---
+class: example-block
+.tight-top.tight-bottom.small-text[
+## Calculate Beta Coefficient-adjusted Measures
+]
+
+Given the following information about the return on a portfolio, the market index and risk free returns.
+
+&lt;div style="height:3px;"&gt;&lt;br&gt;&lt;/div&gt;
+
+.pull-layout[
+.pull-left[
+&lt;table class="table table-condensed" style="font-size: 16px; width: auto !important; "&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:center;"&gt; Year &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Portfolio &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Market index &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; \(r_p - r_m\) &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Risk free rate &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 14% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 12% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.4% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 2 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 10% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 7% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.9% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 3 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 19% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 20% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -1% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.1% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 4 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -8% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -2% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -6% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.9% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 5 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 23% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 12% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 11% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.9% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 6 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 28% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 23% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.4% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 7 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 20% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 17% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.7% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 8 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 14% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 20% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -6% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.4% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 9 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -9% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -5% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -4% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.9% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;border-bottom: 1px solid #bbb;"&gt; 10 &lt;/td&gt;
+   &lt;td style="text-align:right;border-bottom: 1px solid #bbb;"&gt; 19% &lt;/td&gt;
+   &lt;td style="text-align:right;border-bottom: 1px solid #bbb;"&gt; 16% &lt;/td&gt;
+   &lt;td style="text-align:right;border-bottom: 1px solid #bbb;"&gt; 3% &lt;/td&gt;
+   &lt;td style="text-align:right;border-bottom: 1px solid #bbb;"&gt; 3.4% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; Average &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 13% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 12% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.0% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; Standard deviation &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 12.39% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 9.43% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5.33% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.47% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; Cov(\(r_p\), \(r_m\)) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0107 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+]
+
+.pull-right[
+- Calculate the beta.
+- Calculate the Sharpe ratio.
+- Calculate the information ratio.
+- Calculate the Treynor ratio.
+- Calculate Jensen's Alpha.
+]
+]
+
+---
+
+## Choosing the Right Measure
+
+The measures differ in what they treat as "risk", so they answer different questions.
+
+| Measure | Definition | Use it when |
+| ------- | ---------- | ----------- |
+| Sharpe  | `\(\dfrac{\bar{r}_P-\bar{r}_f}{\sigma_P}\)` | The portfolio is your **entire** risky holding |
+| Treynor | `\(\dfrac{\bar{r}_P-\bar{r}_f}{\beta_P}\)` | The portfolio is **one of many** sub-portfolios in a diversified fund |
+| Information ratio | `\(\dfrac{\bar{r}_p-\bar{r}_m}{\sigma_{p-m}}\)` | The portfolio is an **active position added to a passive index** |
+
+
+---
+class: example-block
+## The Measures Can Disagree
+
+Over a sample period a portfolio `\(P\)` and the market index `\(M\)` produced:
+
+.pull-layout[
+.pull-left[
+|  | Portfolio `\(P\)` | Market `\(M\)` |
+| ---- | ----: | ----: |
+| Average return | `\(35\%\)` | `\(28\%\)` |
+| Beta | `\(1.20\)` | `\(1.00\)` |
+| Standard deviation | `\(42\%\)` | `\(30\%\)` |
+| Tracking error `\(\sigma_{p-m}\)` | `\(18\%\)` | `\(0\)` |
+
+The T-bill rate was `\(6\%\)`.
+]
+.pull-right[
+(a) Compute the Sharpe ratio, Treynor ratio, Jensen's alpha and information ratio for `\(P\)` and `\(M\)`.
+
+(b) By which measures does `\(P\)` beat the market? By which does it lose?
+
+(c) Would you recommend investing in `\(P\)` as your entire risky portfolio? As a part of a diversified portfolio?
+]
+]
+
+---
+
+## Risk decomposition
+
+Total risk can be decomposed into systematic and specific risk.
+
+- **Specific risk** is the standard deviation of the error term in the CAPM regression equation.
+
+- **Systematic risk** is the product of beta by market risk.
+  `$$\sigma_s = \beta * \sigma_m$$`
+  Market risk, `\(\sigma_m\)`, is the standard deviation of the benchmark. `\(\beta\)` is the regression beta.
+
+- **Total risk** is given by:
+  `$$\text{Total Risk} = \sqrt{\text{Systematic Risk}^2 + \text{Specific Risk}^2}$$`
+
+---
+
+class: inverse, center, middle
+# Empirical Case Studies
+
+---
+## An Active ETF against its Benchmark
+
+**ARK Innovation (ARKK)**, an actively managed ETF, measured against **SPY**
+(the S&amp;P 500) and the risk-free rate, over **120 months (2015--2024)**.
+
+Data Preview:
+
+
+
+&lt;table class="table table-condensed" style="font-size: 16px; width: auto !important; "&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:right;"&gt; Date &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Portfolio &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Benchmark &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Risk free &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2015-01-31 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.40% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -2.96% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2015-02-28 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 6.27% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5.62% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2015-03-31 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -3.14% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -1.57% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2015-04-30 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.58% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.98% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2015-05-31 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.06% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.29% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt;  &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2024-08-31 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -1.56% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.34% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.48% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2024-09-30 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 6.05% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2.10% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.40% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2024-10-31 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -3.45% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.89% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.39% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2024-11-30 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 26.35% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5.96% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.40% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:right;"&gt; 2024-12-31 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.64% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -2.05% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.37% &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+.tight-top.tight-bottom.tight-heading[
+## Return Visualization
+]
+
+Return figures can be generated by `PerformanceAnalytics::charts.PerformanceSummary`. It stacks three figures: the **cumulative return**, the **monthly return**, and the **drawdown** from the running peak.
+
+
+
+.pull-layout-v.split-60-40[
+.pull-left[
+&lt;img src="images/etf_ret_summary.png" width="100%" style="display: block; margin: auto;" /&gt;
+]
+.pull-right.small-text[
+- At the 2021 peak the fund was worth **3.7 times** the benchmark; by the end of
+2024 it is **behind** it. The drawdown panel shows a fall of `\(77\%\)` from which
+it has still not recovered.
+- **Drawdown**: It is the level of losses from the last value of peak equity attained.
+  `$$D_t = \frac{V_t-\text{max}_{s&lt;t}V_s}{\text{max}_{s&lt;t}V_s}$$`
+  where `\(V_t=\Pi_{s=1}^t(1+R_S)\)` is the cumulative portfolio value at time `\(t\)` and `\(\text{max}_{s&lt;t}V_s\)` is the maximum cumulative portfolio value attained prior to time `\(t\)`.
+- **Maximum Drawdown**(MDD): minimum value of the drawdown over a specified time period.
+  `$$\text{MDD} = \min_t(D_t)$$`
+]
+]
+
+---
+.tight-top.tight-bottom.small-text[
+## Summary Statistics
+]
+
+
+
+.pull-layout-v.split-40-60[
+.pull-left[
+.center-v[
+&lt;table class="table table-condensed" style="font-size: 17px; width: auto !important; "&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; ARK Innovation &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; S&amp;amp;P 500 &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Observations &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 120.0000 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 120.0000 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Minimum &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.2890 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.1249 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Quartile 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.0535 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.0164 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Median &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0083 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0165 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Arithmetic Mean &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0150 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0112 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Geometric Mean &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0097 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0103 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Quartile 3 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0774 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0370 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Maximum &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.3144 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.1270 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; SE Mean &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0095 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0040 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; LCL Mean (0.95) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.0039 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0032 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; UCL Mean (0.95) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0339 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0192 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Variance &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0109 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0020 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Stdev &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.1045 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0442 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Skewness &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.2209 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.3871 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kurtosis &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.4032 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.4356 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+]
+]
+.pull-right[
+Use `PerformanceAnalytics::table.Stats` to generate a table of summary statistics for the two return series.
+
+- `SE Mean`: Standard Error of the average return. 
+   `$$\text{SE Mean} = \frac{\sigma_p}{\sqrt{T}}$$`
+
+- `LCL Mean`: Lower Confidence Level (LCL) of the mean, defaults to 95% confidence level.
+   `$$\text{LCL Mean} = \bar{r}_p - \text{SE Mean} \times c_{\alpha/2}$$`
+   where `\(c_{\alpha/2}\)` is the critical value, i.e., `\(\left(1-\frac{\alpha}{2}\right)\)` quantile of the `\(t\)` distribution with `\((T-1)\)` degrees of freedom.
+
+- `UCL Mean`: Upper Confidence Level (UCL) of the mean, defaults to 95% confidence level.
+   `$$\text{UCL Mean} = \bar{r}_p + \text{SE Mean} \times c_{\alpha/2}$$`
+
+- `Kurtosis`: Excess Kurtosis.
+
+]
+]
+
+
+---
+
+# Downside risk measures
+
+.pull-layout-v.split-40-60[
+.pull-left[
+.center-v[
+&lt;table class="table table-condensed" style="font-size: 20px; width: auto !important; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; ARK Innovation &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; S&amp;amp;P 500 &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Stdev &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 10.45% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 4.42% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Semi-Deviation &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 7.10% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.30% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; VaR(5%) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -14.87% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -6.55% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; ES(5%) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -18.97% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -9.10% &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+]
+]
+.pull-right[
+- **Standard deviation** measures total risk; **semi-deviation** only the downside volatility.
+
+- `\(\red{\text{VaR(5%)}_{\text{ARK}}=14.87\%}\)`: There is a 5% chance that ARK loses more than
+  -14.87% over one month. Or, equivalently, there is a 95% chance that ARK loses less than -14.87% over one month. The index's VaR is -6.55%.
+
+- `\(\red{\text{ES(5%)}_{\text{ARK}}=18.97\%}\)`: *given* that ARK is in the worst 5% of months, it will lose on average -18.97%. The index's ES is -9.10%.
+
+]
+]
+---
+## Risk-adjusted Performance
+
+
+
+- Use `PerformanceAnalytics::SharpeRatio.annualized` to compute the Sharpe ratio.
+- Use `PerformanceAnalytics::table.CAPM` to compute the beta, Treynor and Information ratios.
+
+.pull-layout[
+.pull-left[
+&lt;table class="table table-condensed" style="font-size: 20px; width: auto !important; "&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; ARK Innovation &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; S&amp;amp;P 500 &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Annualized Sharpe Ratio (Rf=1.7%) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.451 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.771 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Beta &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.705 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.000 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Annualized Alpha &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.038 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.000 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; R-squared &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.520 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.000 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+]
+.pull-right[
+&lt;table class="table table-condensed" style="font-size: 20px; width: auto !important; "&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; ARK Innovation to S&amp;amp;P 500 &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Tracking Error &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.273 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Active Premium &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.008 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Information Ratio &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.030 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Treynor Ratio &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.061 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+]
+]
+
+The fund loses on **every** measure: lower Sharpe ratio, negative alpha,
+negative information ratio.
+
+---
+
+## Performance by Year
+
+&lt;table class="table table-condensed" style="font-size: 17px; width: auto !important; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Annualized Return &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Annualized Std Dev &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Annualized Sharpe &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2015 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.76% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 15.60% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.24 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2016 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -2.00% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 27.58% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.08 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2017 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 87.33% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 16.34% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5.26 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2018 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.52% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 28.49% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.06 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2019 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 35.08% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 33.17% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.97 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2020 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 152.71% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 42.57% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.56 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2021 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -23.39% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 33.11% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.71 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2022 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -66.97% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 36.91% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -1.83 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2023 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 69.04% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 52.68% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.16 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; 2024 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 10.01% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 37.34% &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.12 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+.tight-top.tight-bottom[
+## Rolling Performance
+]
+
+
+.pull-layout-v.split-60-40[
+.pull-left[
+&lt;img src="images/etf_ret_rolling.png" width="100%" style="display: block; margin: auto;" /&gt;
+]
+.pull-right[
+.center-v[
+Return figures can be generated by `PerformanceAnalytics::charts.RollingPerformance`. It stacks three figures: the **rolling annualized** return, standard deviation, and Sharpe Ratio.
+]
+]
+]
+
+---
+## Risk Decomposition
+
+Use `PerformanceAnalytics::table.SpecificRisk` to decompose the total risk into systematic and specific risk.
+
+
+
+
+.pull-layout-v.split-40-60[
+.pull-left[
+.center-v[
+&lt;table class="table table-condensed" style="font-size: 17px; width: auto !important; "&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; ARK Innovation &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Specific Risk &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.250 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Systematic Risk &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.261 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Total Risk &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.363 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+]
+]
+.pull-right[
+- Note `\(\sigma_p^2 = \beta_p^2\sigma_m^2 + \sigma^2(e_p)\)`, i.e.
+`\(0.362^2 \approx 0.261^2 + 0.250^2\)`.
+- `\(R^2 = 0.52\)`: only **half** of the fund's variation is explained by the market.
+- The other half is **firm-specific risk**, which carries no expected reward. It
+is what drags the Sharpe ratio down while leaving the beta-based measures
+untouched.
+]
+]
+
+
+
+
+---
+## What the Measures Say
+
+.pull-layout[
+.pull-left[
+| | ARK | S&amp;P 500 |
+| ---- | ----: | ----: |
+| Annualized return | `\(12.2\%\)` | `\(\mathbf{13.0\%}\)` |
+| Annualized SD | `\(\mathbf{36.2\%}\)` | `\(15.3\%\)` |
+| Sharpe ratio | `\(0.451\)` | `\(\mathbf{0.771}\)` |
+| Beta | `\(1.705\)` | `\(1.000\)` |
+| Annualized `\(\alpha\)` | `\(\mathbf{-3.8\%}\)` | `\(0\)` |
+| Treynor ratio | `\(0.061\)` | `\(0.118\)` |
+| Information ratio | `\(-0.030\)` | -- |
+]
+.pull-right[
+**For once, every measure agrees.** The fund lost to its benchmark on raw
+return, on total risk, on systematic risk, and head-to-head. Ten years of
+`\(27\%\)` tracking error bought nothing.
+
+**Yet the alpha is not statistically distinguishable from zero:** over 120
+months its *t*-statistic is only `\(-0.47\)` (`\(p = 0.64\)`).
+]
+]
+
+Ten years of data, and the verdict on *skill* is still "we cannot tell".
+
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "ratio": "16:9",
+  "slideNumberFormat": "%current%/%total%",
+  "countIncrementalSlides": false,
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "highlightSpans": true
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+<script src="theme/example-numbering.js"></script>
+<script type="text/javascript">smartify();</script>
+<script>
+(function () {
+  // Leave the title slide and the `inverse` section dividers out of the slide
+  // count, so the numbering reflects content slides only -- on screen and in
+  // the PDF alike.
+  //
+  // Why not remark's `count: false`? Because in remark that marks a slide as a
+  // *continuation* of the one before it, so xaringan tags the PREVIOUS slide
+  // `has-continuation`, and xaringan's own print stylesheet carries
+  // `@media print { .has-continuation { display: none } }`. The net effect is
+  // that the slide immediately before every divider silently vanishes from the
+  // PDF. Renumbering after the fact leaves remark's slide model untouched.
+  function renumber() {
+    // Scope to the real deck: xaringanExtra's tile view clones every container.
+    var containers = document.querySelectorAll(
+      '.remark-slides-area > .remark-slide-container');
+    if (!containers.length) return;
+
+    var items = [];
+    containers.forEach(function (c) {
+      var content = c.querySelector('.remark-slide-content');
+      if (!content) return;
+      items.push({
+        container: c,
+        skip: content.classList.contains('title-slide') ||
+              content.classList.contains('inverse'),
+        // Intermediate state of an incremental (`--`) slide: shares its number.
+        intermediate: c.classList.contains('has-continuation')
+      });
+    });
+
+    var total = items.filter(function (it) {
+      return !it.skip && !it.intermediate;
+    }).length;
+
+    var n = 0;
+    items.forEach(function (it) {
+      var el = it.container.querySelector('.remark-slide-number');
+      if (!el) return;
+      if (it.skip) { el.style.visibility = 'hidden'; return; }
+      el.textContent = (it.intermediate ? n + 1 : ++n) + '/' + total;
+    });
+  }
+
+  if (document.querySelector('.remark-slides-area')) renumber();
+  else window.addEventListener('load', renumber);
+})();
+</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
