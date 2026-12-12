@@ -866,7 +866,10 @@ if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
   (after_body). They sit in a row just right of the search icon, at the
   slide's bottom-left corner.
 
-  - Home (house icon): back to the course home page. Shown on every screen.
+  - Home (house icon): back to the course home page, meaning the index.html
+    next to the deck when there is one (the public site, or _site on a local
+    preview server at any port), otherwise the public site at HOME_URL.
+    Shown on every screen.
   - Overview (grid icon): xaringanExtra's tile view opens only with the `o`
     key, which a phone or a tablet without a keyboard does not have. Tapping
     the icon opens the overview; tapping it again, or tapping a slide in the
@@ -925,6 +928,19 @@ if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
     '<rect x="4" y="28" width="18" height="18" rx="3"/>' +
     '<rect x="28" y="28" width="18" height="18" rx="3"/></svg></a>';
   document.body.appendChild(bar);
+
+  // Prefer the home page next to this deck, so a local preview stays local.
+  // The source decks in Slides/ have none and keep HOME_URL.
+  var home = document.getElementById('home-link');
+  var localHome = new URL('index.html', location.href).href;
+  if (location.protocol === 'file:') {
+    // browsers block fetch() on file:, so go by the folder name
+    if (/\/_site\//.test(location.pathname)) home.href = localHome;
+  } else if (window.fetch) {
+    fetch(localHome, { cache: 'no-store' })
+      .then(function (res) { if (res.ok) home.href = localHome; })
+      .catch(function () {});
+  }
 
   // remark turns a tap anywhere on the page into "next/previous slide".
   // Keep the buttons' touches away from it.
