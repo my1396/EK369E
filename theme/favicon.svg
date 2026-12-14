@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Site favicon: an integral sign on the decks' header color (#43418A).
+       Used by index.html (_quarto.yml, website: favicon) and by every deck
+       (libs/in_header.html). -->
+  <rect width="64" height="64" rx="14" fill="#43418A"/>
+  <path d="M42.1 15.6 C40.6 10.9 33.6 10.2 33.2 15.6 L30.8 48.4 C30.4 53.8 23.4 53.1 21.9 48.4"
+        fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
